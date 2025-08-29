@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacey's Portfolio Assistant</title>
+    <meta name="description" content="Interactive portfolio assistant for Stacey Andrews - Marketing Communications Specialist helping organizations connect through story-driven campaigns.">
+    <meta name="keywords" content="marketing, communications, brand management, portfolio, stacey andrews">
+    <meta name="author" content="Stacey Andrews">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Stacey's Portfolio Assistant">
+    <meta property="og:description" content="Chat with my portfolio assistant to learn about my marketing communications experience and story-driven campaign expertise.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #718096 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.05"/><circle cx="75" cy="75" r="0.5" fill="%23ffffff" opacity="0.03"/><circle cx="50" cy="10" r="0.8" fill="%23ffffff" opacity="0.04"/><circle cx="10" cy="60" r="1.2" fill="%23ffffff" opacity="0.02"/><circle cx="90" cy="30" r="0.7" fill="%23ffffff" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .portfolio-link {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .portfolio-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(128, 90, 213, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .portfolio-link::before {
+            content: '🌐';
+            margin-right: 8px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            max-height: 700px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2d3748 0%, #4a5568 25%, #805ad5 50%, #b794f6 75%, #d6bcfa 100%);
+            z-index: 10;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #805ad5 100%);
+            color: white;
+            padding: 30px 30px 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,80 Q50,60 80,80 Q50,100 20,80" fill="%23ffffff" opacity="0.03"/><circle cx="70" cy="30" r="15" fill="%23ffffff" opacity="0.02"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            33% { transform: translateX(30px) translateY(-20px); }
+            66% { transform: translateX(-20px) translateY(10px); }
+        }
+
+        .chat-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-header p {
+            opacity: 0.95;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-indicator {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(45deg, #805ad5, #b794f6);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            opacity: 0;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .avatar.assistant {
+            background: linear-gradient(135deg, #805ad5 0%, #b794f6 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(128, 90, 213, 0.2);
+        }
+
+        .avatar.user {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(45, 55, 72, 0.2);
+        }
+
+        .message-content {
+            background: white;
+            padding: 16px 22px;
+            border-radius: 20px;
+            max-width: 70%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+            line-height: 1.6;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 55, 72, 0.2), 0 2px 4px rgba(45, 55, 72, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .suggested-questions {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-top: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .suggested-questions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            right: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+        }
+
+        .suggested-questions h3 {
+            color: #2d3748;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .suggested-questions h3::after {
+            content: '💬';
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        .question-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #4a5568;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(128, 90, 213, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .question-btn:hover {
+            border-color: #805ad5;
+            color: #805ad5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(128, 90, 213, 0.2);
+        }
+
+        .question-btn:hover::before {
+            left: 100%;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 25px 30px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            gap: 15px;
+            position: relative;
+        }
+
+        .chat-input::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            right: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 14px 22px;
+            border: 2px solid #e2e8f0;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-field:focus {
+            border-color: #805ad5;
+            box-shadow: 0 0 0 4px rgba(128, 90, 213, 0.1);
+            background: white;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #805ad5 0%, #b794f6 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(128, 90, 213, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(128, 90, 213, 0.3);
+        }
+
+        .send-btn:hover::before {
+            left: 100%;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #805ad5, #b794f6);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-link {
+                position: static;
+                margin-bottom: 20px;
+                display: block;
+                text-align: center;
+            }
+            
+            .chat-container {
+                height: 100vh;
+                max-height: none;
+                border-radius: 0;
+                margin-top: 0;
+            }
+            
+            .chat-header {
+                padding: 20px;
+            }
+            
+            .chat-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .chat-messages {
+                padding: 20px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .question-buttons {
+                flex-direction: column;
+            }
+            
+            .question-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portfolio Link -->
+    <a href="https://staceandrews.wixsite.com/portfolio" target="_blank" class="portfolio-link">View Full Portfolio</a>
+    
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="status-indicator"></div>
+            <h1>Stacey's Portfolio Assistant 👋</h1>
+            <p>Helping organizations connect through story-driven campaigns</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message">
+                <div class="avatar assistant">SA</div>
+                <div class="message-content">
+                    Hi there! I'm Stacey's portfolio assistant. I help share insights about her experience in marketing communications, brand management, and story-driven campaign development. What would you like to know about her background?
+                </div>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="avatar assistant">SA</div>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+        
+        <div class="suggested-questions">
+            <h3>Popular Questions:</h3>
+            <div class="question-buttons">
+                <button class="question-btn" onclick="askQuestion('What roles is Stacey targeting?')">Target Roles</button>
+                <button class="question-btn" onclick="askQuestion('Tell me about her marketing experience')">Marketing Experience</button>
+                <button class="question-btn" onclick="askQuestion('What makes her a strong candidate?')">Key Strengths</button>
+                <button class="question-btn" onclick="askQuestion('What is her professional focus?')">Professional Focus</button>
+                <button class="question-btn" onclick="askQuestion('What are her technical skills?')">Technical Skills</button>
+            </div>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" class="input-field" id="messageInput" placeholder="Type your question here..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const responses = {
+            'what roles is stacey targeting': `Stacey is actively pursuing Marketing Manager, Communications Manager, and Brand Manager positions where she can develop and execute story-driven campaigns. She's particularly drawn to organizations that value authentic storytelling and strategic brand building. Her ideal role combines high-level strategic thinking with hands-on campaign execution, allowing her to help organizations connect meaningfully with their audiences through compelling narratives.`,
+            
+            'target roles': `Stacey is focused on Marketing Manager, Communications Manager, and Brand Manager roles where she can leverage her expertise in story-driven campaigns. She's particularly interested in positions that allow her to combine strategic brand development with creative content execution.`,
+            
+            'tell me about her marketing experience': `Stacey brings 5+ years of diverse marketing experience across education, agriculture, and hospitality sectors. At Lethbridge Polytechnic, she enhanced student engagement through story-driven content creation and social media management. Her role at Western Tractor involved comprehensive brand management for major suppliers like John Deere, where she produced compelling video content and managed integrated social campaigns. She's also developed national communications strategies with 4-H Canada and executed event marketing campaigns at CedarCreek Estate Winery, always focusing on creating authentic connections through strategic storytelling.`,
+            
+            'marketing experience': `Stacey has extensive experience spanning communications specialist roles at Lethbridge Polytechnic, marketing coordination at Western Tractor, and brand management at CedarCreek Estate Winery. She's skilled in everything from strategic campaign planning to hands-on content creation, with a proven track record of developing story-driven campaigns that enhance stakeholder engagement and build authentic brand connections.`,
+            
+            'what makes her a strong candidate': `Stacey excels at developing story-driven campaigns that create authentic connections between organizations and their audiences. She combines strategic thinking with creative execution beautifully, understanding how to translate brand objectives into compelling narratives that resonate and drive results. Her experience spans from intimate local campaigns to large-scale institutional communications. Plus, she brings technical proficiency in Adobe Creative Suite, project management tools like ClickUp, and social media platforms. Her educational background in Professional Communications, combined with real-world experience across diverse industries, makes her incredibly adaptable and results-driven in developing campaigns that truly connect.`,
+            
+            'key strengths': `Stacey's superpower is developing story-driven campaigns that create meaningful connections and drive measurable results. She excels at stakeholder management, strategic brand thinking, and building authentic audience engagement through compelling narratives. Her ability to juggle multiple campaigns while maintaining quality and meeting deadlines sets her apart, as does her collaborative approach to cross-functional teamwork.`,
+            
+            'what is her professional focus': `Stacey's professional focus centers on developing story-driven campaigns that create authentic connections between organizations and their audiences. Her educational foundation includes a Bachelor of Arts in Professional Communications from Royal Roads University (3.67 GPA), complemented by specialized training in Digital Photography and Communication Arts with Honours. This academic background, combined with diverse professional experiences spanning education, agriculture, hospitality, and cruise industries, gives her a unique perspective on stakeholder engagement. She's passionate about translating complex brand objectives into compelling narratives that resonate across different industries and audience types.`,
+            
+            'professional focus': `Stacey focuses on story-driven campaign development, combining her strong educational foundation in Professional Communications with diverse industry experience. Her approach integrates strategic brand thinking with hands-on creative execution, allowing her to connect authentically with varied audiences and stakeholders.`,
+            
+            'what are her technical skills': `Stacey is proficient in Adobe Creative Suite (InDesign, Photoshop, Premiere Pro, Lightroom), WordPress, social media management platforms like Sprout Social, email marketing through Constant Contact and MailChimp, project management via ClickUp, and content management systems. She's also certified for drone operation through Transport Canada and has experience with SEO optimization, analytics tracking, and survey management.`,
+            
+            'technical skills': `Adobe Creative Suite, WordPress, social media management platforms, email marketing tools, project management software, SEO optimization, and content management systems. She's also a certified drone pilot and experienced in analytics and data tracking.`,
+            
+            'why should we hire stacey': `Stacey brings a rare combination of strategic brand thinking and hands-on campaign execution. She understands how to build authentic connections through story-driven campaigns while delivering measurable results. Her diverse experience across industries gives her a unique perspective on audience needs, and her collaborative approach makes her a natural team player. She's someone who can hit the ground running while bringing fresh narrative approaches to enhance your marketing initiatives and help your organization connect more meaningfully with your audiences.`,
+            
+            'what companies interest her': `Stacey is drawn to forward-thinking organizations that value authentic storytelling and meaningful brand connections. She's particularly interested in companies that prioritize community engagement, innovative approaches to marketing, and have a strong commitment to their brand narrative. She thrives in environments where story-driven campaigns are used to build genuine relationships with audiences.`,
+            
+            'tell me about her education': `Stacey holds a Bachelor of Arts in Professional Communications from Royal Roads University (graduating April 2025) with a 3.67 GPA, a Digital Photography Diploma from College for Arts and Technology, and a Communication Arts Diploma with Honours from Lethbridge Polytechnic where she majored in Print Journalism. Her educational foundation perfectly complements her practical experience.`,
+            
+            'what projects has she worked on': `Notable projects include enhancing student engagement campaigns at Lethbridge Polytechnic, managing brand identity for Western Tractor and major suppliers like John Deere, launching the new 4-H Canada website, coordinating the annual Western Tractor Days customer appreciation event, and developing comprehensive marketing strategies for CedarCreek Estate Winery events. She also managed photo operations for 2,000+ cruise guests and led team training initiatives.`,
+            
+            'her leadership experience': `Stacey has strong leadership experience as Photo Team Leader for The Ship's Photographer, where she managed schedules, led training sessions, and conducted performance reviews for international teams. She also served as Assistant Editor for Expressions magazine and has experience mentoring new staff and coordinating with external service providers.`,
+            
+            'why marketing communications': `Stacey is passionate about marketing communications because she believes in the power of story-driven campaigns to create meaningful connections between organizations and their audiences. She loves the challenge of understanding diverse stakeholder needs and translating brand objectives into compelling narratives that drive engagement, build trust, and foster long-term relationships.`
+        };
+
+        function normalizeText(text) {
+            return text.toLowerCase().replace(/[^\w\s]/g, '').trim();
+        }
+
+        function findBestMatch(userInput) {
+            const normalized = normalizeText(userInput);
+            
+            // Direct matches first
+            if (responses[normalized]) {
+                return responses[normalized];
+            }
+            
+            // Keyword-based matching
+            const keywords = normalized.split(' ');
+            let bestMatch = '';
+            let maxMatches = 0;
+            
+            for (const [key, response] of Object.entries(responses)) {
+                const keyWords = key.split(' ');
+                const matches = keywords.filter(word => keyWords.some(keyWord => keyWord.includes(word) || word.includes(keyWord))).length;
+                
+                if (matches > maxMatches && matches > 0) {
+                    maxMatches = matches;
+                    bestMatch = response;
+                }
+            }
+            
+            return bestMatch || `That's a great question! While I don't have a specific answer prepared for that, I'd encourage you to reach out to Stacey directly at staceandrews4@gmail.com. She'd be happy to discuss her experience in more detail. In the meantime, feel free to ask about her marketing experience, target roles, or key strengths!`;
+        }
+
+        function addMessage(content, isUser = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : ''}`;
+            
+            messageDiv.innerHTML = `
+                <div class="avatar ${isUser ? 'user' : 'assistant'}">${isUser ? 'YOU' : 'SA'}</div>
+                <div class="message-content">${content}</div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function askQuestion(question) {
+            addMessage(question, true);
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                const response = findBestMatch(question);
+                addMessage(response);
+            }, 1500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                askQuestion(message);
+                input.value = '';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Focus on input when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('messageInput').focus();
+        });
+
+        // Add smooth scrolling and performance optimizations
+        document.getElementById('chatMessages').addEventListener('scroll', function() {
+            // Throttle scroll events for better performance
+            clearTimeout(this.scrollTimeout);
+            this.scrollTimeout = setTimeout(function() {
+                // Scroll optimization logic here if needed
+            }, 100);
+        });
+    </script>
+</body>
+</html>
